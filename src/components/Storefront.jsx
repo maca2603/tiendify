@@ -349,7 +349,7 @@ function Storefront({ slug }) {
   return (
     <main className="storefront-page">
       <header className="storefront-topbar">
-        <a className="storefront-brand" href={import.meta.env.BASE_URL} aria-label="Tiendify, inicio">
+        <a className="storefront-brand" href={`${import.meta.env.BASE_URL}tienda/${encodeURIComponent(store?.slug || slug || "")}`} aria-label="Volver a esta tienda">
           tiendify<span>.</span>
         </a>
         <span className="storefront-topbar-label">TIENDA ONLINE</span>
@@ -510,7 +510,7 @@ function Storefront({ slug }) {
       </div>
 
       <footer className="storefront-footer">
-        <a className="storefront-brand" href={import.meta.env.BASE_URL} aria-label="Tiendify, inicio">
+        <a className="storefront-brand" href={`${import.meta.env.BASE_URL}tienda/${encodeURIComponent(store?.slug || slug || "")}`} aria-label="Volver a esta tienda">
           tiendify<span>.</span>
         </a>
         <span>Una tienda online independiente</span>
