@@ -7,6 +7,13 @@
 }
 
 export function parseStoreRoute(pathname) {
+  if (pathname === '/administracion' || pathname === '/administracion/') {
+    return {
+      type: 'administration',
+      slug: null,
+    }
+  }
+
   const administrationMatch = pathname.match(
     /^\/tienda\/([^/]+)-administracion\/?$/,
   )
@@ -31,8 +38,8 @@ export function parseStoreRoute(pathname) {
     : null
 }
 
-export function getStoreAdministrationPath(slug) {
-  return `${import.meta.env.BASE_URL}tienda/${encodeURIComponent(slug)}-administracion`
+export function getStoreAdministrationPath() {
+  return `${import.meta.env.BASE_URL}administracion`
 }
 
 export function matchesRequiredStoreSlug(requiredSlug, store) {

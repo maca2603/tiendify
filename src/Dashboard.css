@@ -1187,6 +1187,13 @@
   line-height: 1.5;
 }
 
+.public-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .administration-link-box > a {
   text-decoration: none;
 }
@@ -1893,8 +1900,19 @@
     flex-wrap: wrap;
   }
 
-  .public-link-box > .subtle-button {
+  .public-link-box > .subtle-button,
+  .public-link-actions {
     width: 100%;
+  }
+
+  .public-link-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .public-link-actions .subtle-button {
+    width: 100%;
+    justify-content: center;
   }
 
   .form-row {

@@ -31,12 +31,51 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Validar configuración de Supabase
+        shell: bash
+        run: |
+          if [[ -z "$VITE_SUPABASE_URL" ]]; then
+            echo "::error::Falta configurar el secreto VITE_SUPABASE_URL."
+            exit 1
+          fi
+          if [[ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]]; then
+            echo "::error::Falta configurar el secreto VITE_SUPABASE_PUBLISHABLE_KEY."
+            exit 1
+          fi
+          if ! node -e 'try { const url = new URL(process.env.VITE_SUPABASE_URL); process.exit(["http:", "https:"].includes(url.protocol) && url.hostname ? 0 : 1) } catch { process.exit(1) }'; then
+            echo "::error::VITE_SUPABASE_URL no es una URL HTTP o HTTPS válida."
+            exit 1
+          fi
+          if [[ "$VITE_SUPABASE_PUBLISHABLE_KEY" == sb_secret_* ]]; then
+            echo "::error::No uses una clave secreta de Supabase en el frontend."
+            exit 1
+          fi
+          node --input-type=module -e '
+            const parts = process.env.VITE_SUPABASE_PUBLISHABLE_KEY.split(".");
+            if (parts.length === 3) {
+              try {
+                const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+                if (payload.role === "service_role") process.exit(1);
+              } catch {}
+            }
+          ' || {
+            echo "::error::No uses una clave service_role en el frontend."
+            exit 1
+          }
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Revisar código
+        run: npm run lint
+
       - name: Compilar Tiendify
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          VITE_PUBLIC_SITE_ORIGIN: https://maca2603.github.io
+          VITE_PUBLIC_SITE_ORIGIN: ${{ vars.VITE_PUBLIC_SITE_ORIGIN }}
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || format('/{0}/', github.event.repository.name) }}
 
       - name: Preparar rutas directas
         run: cp dist/index.html dist/404.html

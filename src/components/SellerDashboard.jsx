@@ -235,9 +235,7 @@ function SellerDashboard({
     ? resolveStorePublicUrl(store.slug)
     : { url: null, error: null }
   const publicStoreUrl = publicStoreLink.url
-  const adminStorePath = store
-    ? getStoreAdministrationPath(store.slug)
-    : null
+  const adminStorePath = store ? getStoreAdministrationPath() : null
   const productCategories = getProductCategories(products)
   const canCopyStoreUrl = Boolean(publicStoreUrl && store?.is_published)
   const fullName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'vendedor'
@@ -282,21 +280,54 @@ function SellerDashboard({
 
     try {
       if (!store) {
-        const { error } = await supabase
-          .from('stores')
-          .insert({
-            owner_id: user.id,
-            name: storeForm.name.trim(),
-            slug: `${slugify(storeForm.name)}-${user.id}`,
-            description: storeForm.description.trim(),
-            logo_url: storeForm.logo_url || null,
-          })
+        const storeData = {
+          owner_id: user.id,
+          name: storeForm.name.trim(),
+          description: storeForm.description.trim(),
+          logo_url: storeForm.logo_url || null,
+        }
+        let createdStore = false
+        let savedStore = null
+        const baseSlug = slugify(storeForm.name)
 
-        if (error) throw error
-        const savedStore = await fetchSellerStore()
+        for (let attempt = 0; attempt < 5; attempt += 1) {
+          const slug =
+            attempt === 0
+              ? baseSlug
+              : `${baseSlug}-${createCompatibleUuid().slice(-8)}`
+          const { error } = await supabase
+            .from('stores')
+            .insert({ ...storeData, slug })
+
+          if (!error) {
+            createdStore = true
+            break
+          }
+          if (error.code !== '23505') throw error
+
+          savedStore = await fetchSellerStore()
+          if (savedStore) break
+        }
+
+        if (!createdStore && !savedStore) {
+          throw new Error('No pudimos generar un enlace único para tu tienda. Intentá nuevamente.')
+        }
+
+        savedStore = savedStore ?? await fetchSellerStore()
         if (!savedStore) throw new Error('No pudimos recuperar los datos de la tienda creada.')
         setStore(savedStore)
-        setFeedback({ type: 'success', text: 'Tu tienda quedÃ³ guardada.' })
+        setStoreForm({
+          name: savedStore.name,
+          description: savedStore.description ?? '',
+          logo_url: savedStore.logo_url ?? '',
+          is_published: savedStore.is_published,
+        })
+        setFeedback({
+          type: 'success',
+          text: createdStore
+            ? 'Tu tienda quedó guardada.'
+            : 'Ya tenés una tienda asociada a esta cuenta; cargamos sus datos.',
+        })
       } else {
         const updates = {
           name: storeForm.name.trim(),
@@ -521,6 +552,27 @@ function SellerDashboard({
     }
   }
 
+  async function shareStoreUrl() {
+    if (!canCopyStoreUrl) return
+
+    if (typeof navigator.share !== 'function') {
+      await copyStoreUrl()
+      return
+    }
+
+    try {
+      await navigator.share({
+        title: store.name,
+        text: `Visitá ${store.name}`,
+        url: publicStoreUrl,
+      })
+    } catch (error) {
+      if (error?.name !== 'AbortError') {
+        showError(error, 'No pudimos compartir el enlace.')
+      }
+    }
+  }
+
   function selectSection(section) {
     setActiveSection(section)
     setMobileMenuOpen(false)
@@ -718,6 +770,7 @@ function SellerDashboard({
                   publicUrlError={publicStoreLink.error}
                   adminStorePath={adminStorePath}
                   onCopyUrl={copyStoreUrl}
+                  onShareUrl={shareStoreUrl}
                   copyFeedback={copyFeedback}
                 />
               )}
@@ -956,6 +1009,7 @@ function StoreSection({
   publicUrlError,
   adminStorePath,
   onCopyUrl,
+  onShareUrl,
   copyFeedback,
 }) {
   return (
@@ -1075,18 +1129,42 @@ function StoreSection({
                     : 'La tienda estÃ¡ oculta. CambiÃ¡ su visibilidad y guardÃ¡ para publicarla.')}
               </small>
             </div>
-            <button
-              type="button"
-              className="subtle-button"
-              onClick={onCopyUrl}
-              disabled={!publicStoreUrl || !store.is_published}
-            >
-              {!publicStoreUrl
-                ? 'Dominio pendiente'
-                : store.is_published
-                  ? copyFeedback || 'Copiar enlace'
-                  : 'PublicÃ¡ para compartir'}
-            </button>
+            <div className="public-link-actions">
+              <button
+                type="button"
+                className="subtle-button"
+                onClick={onCopyUrl}
+                disabled={!publicStoreUrl || !store.is_published}
+              >
+                {!publicStoreUrl
+                  ? 'Dominio pendiente'
+                  : store.is_published
+                    ? copyFeedback || 'Copiar enlace'
+                    : 'Publicá para compartir'}
+              </button>
+              <button
+                type="button"
+                className="subtle-button"
+                onClick={onShareUrl}
+                disabled={!publicStoreUrl || !store.is_published}
+              >
+                Compartir
+              </button>
+              {publicStoreUrl && store.is_published ? (
+                <a
+                  className="subtle-button"
+                  href={publicStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir tienda
+                </a>
+              ) : (
+                <button type="button" className="subtle-button" disabled>
+                  Abrir tienda
+                </button>
+              )}
+            </div>
           </div>
         )}
 

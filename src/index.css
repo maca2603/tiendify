@@ -32,3 +32,44 @@ input {
 #root {
   min-height: 100vh;
 }
+
+.startup-error {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, rgba(247, 215, 224, 0.55), transparent 55%),
+    #fff;
+}
+
+.startup-error-brand {
+  color: #b94f70;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  text-decoration: none;
+}
+
+.startup-error-eyebrow {
+  color: #a9526d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.startup-error h1 {
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.startup-error p {
+  max-width: 38rem;
+  margin: 0;
+  color: #655d63;
+  line-height: 1.7;
+}
