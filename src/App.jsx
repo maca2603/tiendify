@@ -335,19 +335,19 @@ function App() {
 
               <div className="feature-grid">
                 <article>
-                  <span aria-hidden="true">ðŸ›ï¸</span>
+                  <span aria-hidden="true">🛍️</span>
                   <h3>Tu propia tienda</h3>
                   <p>Un espacio exclusivo para mostrar tus productos.</p>
                 </article>
 
                 <article>
-                  <span aria-hidden="true">ðŸ“¸</span>
+                  <span aria-hidden="true">📸</span>
                   <h3>Publicá tus productos</h3>
                   <p>Subí fotos, precios, talles y toda la información.</p>
                 </article>
 
                 <article>
-                  <span aria-hidden="true">ðŸ”—</span>
+                  <span aria-hidden="true">🔗</span>
                   <h3>Compartí tu enlace</h3>
                   <p>Compartí tu tienda en Instagram y WhatsApp.</p>
                 </article>
