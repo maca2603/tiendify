@@ -32,18 +32,18 @@ function getCartProductQuantity(cart, productId) {
 
 function getOrderErrorMessage(error) {
   if (error?.code === 'PGRST202' || error?.code === '42883') {
-    return 'Los pedidos todavÃ­a no estÃ¡n activados. El administrador debe ejecutar supabase/orders.sql en Supabase.'
+    return 'Los pedidos todavía no están activados. El administrador debe ejecutar supabase/orders.sql en Supabase.'
   }
   if (error?.code === 'P0001' && error.message) return error.message
   return error?.message
     ? `No pudimos registrar el pedido. ${error.message}`
-    : 'No pudimos registrar el pedido. RevisÃ¡ tu conexiÃ³n e intentÃ¡ nuevamente.'
+    : 'No pudimos registrar el pedido. Revisá tu conexión e intentá nuevamente.'
 }
 
 function getStorefrontLoadError(error) {
   const detail = error?.message || ''
   if (/storefront_products\.(category|created_at)/i.test(detail)) {
-    return 'La vidriera necesita la migraciÃ³n de categorÃ­as. EjecutÃ¡ supabase/product-categories.sql en Supabase.'
+    return 'La vidriera necesita la migración de categorías. Ejecutá supabase/product-categories.sql en Supabase.'
   }
   return detail || 'Error desconocido.'
 }
@@ -157,7 +157,7 @@ function Storefront({ slug }) {
     const existingItem = cart.find((item) => item.key === key)
     const productQuantity = getCartProductQuantity(cart, product.id)
     if (productQuantity + quantity > SAFE_MAX_UNITS_PER_PRODUCT) {
-      setCartMessage('Por el momento, el lÃ­mite es 1 unidad por producto.')
+      setCartMessage('Por el momento, el límite es 1 unidad por producto.')
       setSelectedProduct(null)
       setCartOpen(true)
       return
@@ -169,7 +169,7 @@ function Storefront({ slug }) {
       return
     }
     if ((existingItem?.quantity ?? 0) + quantity > 99) {
-      setCartMessage('El mÃ¡ximo por variante es 99 unidades.')
+      setCartMessage('El máximo por variante es 99 unidades.')
       setSelectedProduct(null)
       setCartOpen(true)
       return
@@ -206,7 +206,7 @@ function Storefront({ slug }) {
       0,
     )
     if (otherVariantQuantity + quantity > SAFE_MAX_UNITS_PER_PRODUCT) {
-      setCartMessage('Por el momento, el lÃ­mite es 1 unidad por producto.')
+      setCartMessage('Por el momento, el límite es 1 unidad por producto.')
       return
     }
 
@@ -240,11 +240,11 @@ function Storefront({ slug }) {
     const deliveryDetails = checkoutForm.deliveryDetails.trim()
 
     if (!customerName || !customerPhone || !deliveryDetails) {
-      setCheckoutError('CompletÃ¡ tu nombre, telÃ©fono y direcciÃ³n o forma de entrega.')
+      setCheckoutError('Completá tu nombre, teléfono y dirección o forma de entrega.')
       return
     }
     if (!cart.length) {
-      setCheckoutError('AgregÃ¡ al menos un producto antes de confirmar el pedido.')
+      setCheckoutError('Agregá al menos un producto antes de confirmar el pedido.')
       return
     }
 
@@ -263,7 +263,7 @@ function Storefront({ slug }) {
       )
       if (cart.some((item) => !availableProductIds.has(item.product.id))) {
         setCheckoutError(
-          'El stock o la disponibilidad de un producto cambiÃ³. VolvÃ© al carrito y revisÃ¡ tu pedido.',
+          'El stock o la disponibilidad de un producto cambió. Volvé al carrito y revisá tu pedido.',
         )
         return
       }
@@ -289,7 +289,7 @@ function Storefront({ slug }) {
       const orderResult = Array.isArray(data) ? data[0] : data
       const confirmedTotal = Number(orderResult?.total)
       if (!orderResult?.order_id || !Number.isFinite(confirmedTotal)) {
-        throw new Error('Supabase no devolviÃ³ la confirmaciÃ³n del pedido.')
+        throw new Error('Supabase no devolvió la confirmación del pedido.')
       }
 
       setOrderConfirmation({
@@ -322,8 +322,8 @@ function Storefront({ slug }) {
   if (status === 'unavailable') {
     return <StorefrontMessage
       eyebrow="VIDRIERA NO DISPONIBLE"
-      title="Esta tienda no estÃ¡ disponible"
-      description="Puede que el enlace sea incorrecto o que la tienda todavÃ­a no estÃ© publicada."
+      title="Esta tienda no está disponible"
+      description="Puede que el enlace sea incorrecto o que la tienda todavía no esté publicada."
     />
   }
 
@@ -332,7 +332,7 @@ function Storefront({ slug }) {
       <StorefrontMessage
         eyebrow="NO SE PUDO CARGAR"
         title="No pudimos abrir esta tienda"
-        description={`OcurriÃ³ un error al consultar la vidriera: ${loadError}`}
+        description={`Ocurrió un error al consultar la vidriera: ${loadError}`}
         action={
           <button
             type="button"
@@ -362,7 +362,7 @@ function Storefront({ slug }) {
           }}
           aria-label={`Abrir carrito, ${cartQuantity} productos`}
         >
-          <span aria-hidden="true">â–£</span>
+          <span aria-hidden="true">▣</span>
           <span>Carrito</span>
           <span className="storefront-cart-count">{cartQuantity}</span>
         </button>
@@ -387,7 +387,7 @@ function Storefront({ slug }) {
         <section className="storefront-catalog" aria-labelledby="storefront-catalog-title">
           <div className="storefront-section-heading">
             <div>
-              <span className="storefront-eyebrow">CATÃLOGO</span>
+              <span className="storefront-eyebrow">CATÁLOGO</span>
               <h2 id="storefront-catalog-title">Productos</h2>
             </div>
             <span className="storefront-product-count">
@@ -410,7 +410,7 @@ function Storefront({ slug }) {
                 <label className="storefront-sort-field">
                   Ordenar por
                   <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
-                    <option value="newest">MÃ¡s recientes</option>
+                    <option value="newest">Más recientes</option>
                     <option value="price-asc">Precio: menor a mayor</option>
                     <option value="price-desc">Precio: mayor a menor</option>
                   </select>
@@ -418,7 +418,7 @@ function Storefront({ slug }) {
                 <div
                   className="storefront-category-list"
                   role="group"
-                  aria-label="CategorÃ­as"
+                  aria-label="Categorías"
                 >
                   <button
                     type="button"
@@ -456,7 +456,7 @@ function Storefront({ slug }) {
                         {product.image_urls?.[0] ? (
                           <img src={product.image_urls[0]} alt="" loading="lazy" />
                         ) : (
-                          <span className="storefront-image-placeholder" aria-hidden="true">â—‡</span>
+                          <span className="storefront-image-placeholder" aria-hidden="true">◇</span>
                         )}
                         <span className="storefront-product-open">Ver producto</span>
                       </span>
@@ -474,7 +474,7 @@ function Storefront({ slug }) {
                           <span className="storefront-product-variants">
                             {[product.sizes?.length && 'Talles', product.colors?.length && 'Colores']
                               .filter(Boolean)
-                              .join(' Â· ')}
+                              .join(' · ')}
                           </span>
                         )}
                       </span>
@@ -483,9 +483,9 @@ function Storefront({ slug }) {
                 </div>
               ) : (
                 <div className="storefront-empty">
-                  <span aria-hidden="true">âŒ•</span>
+                  <span aria-hidden="true">⌕</span>
                   <h3>No encontramos productos</h3>
-                  <p>ProbÃ¡ con otra bÃºsqueda o categorÃ­a.</p>
+                  <p>Probá con otra búsqueda o categoría.</p>
                   <button
                     type="button"
                     className="storefront-filter-reset"
@@ -501,9 +501,9 @@ function Storefront({ slug }) {
             </>
           ) : (
             <div className="storefront-empty">
-              <span aria-hidden="true">â—‡</span>
-              <h3>PrÃ³ximamente</h3>
-              <p>Esta tienda todavÃ­a no tiene productos disponibles.</p>
+              <span aria-hidden="true">◇</span>
+              <h3>Próximamente</h3>
+              <p>Esta tienda todavía no tiene productos disponibles.</p>
             </div>
           )}
         </section>
@@ -621,18 +621,18 @@ function ProductDetailsDialog({
           aria-label="Cerrar detalles"
           onClick={onClose}
         >
-          Ã—
+          ×
         </button>
         <div className="storefront-product-gallery">
           <div className="storefront-detail-image">
             {activeImage ? (
               <img src={activeImage} alt={product.name} />
             ) : (
-              <span className="storefront-image-placeholder" aria-hidden="true">â—‡</span>
+              <span className="storefront-image-placeholder" aria-hidden="true">◇</span>
             )}
           </div>
           {images.length > 1 && (
-            <div className="storefront-thumbnails" aria-label="FotografÃ­as del producto">
+            <div className="storefront-thumbnails" aria-label="Fotografías del producto">
               {images.map((image, index) => (
                 <button
                   type="button"
@@ -659,7 +659,7 @@ function ProductDetailsDialog({
           )}
           {product.sizes?.length > 0 && (
             <fieldset className="storefront-option-group">
-              <legend>ElegÃ­ un talle</legend>
+              <legend>Elegí un talle</legend>
               <div className="storefront-option-list">
                 {product.sizes.map((size) => (
                   <button
@@ -677,7 +677,7 @@ function ProductDetailsDialog({
           )}
           {product.colors?.length > 0 && (
             <fieldset className="storefront-option-group">
-              <legend>ElegÃ­ un color</legend>
+              <legend>Elegí un color</legend>
               <div className="storefront-option-list">
                 {product.colors.map((color) => (
                   <button
@@ -702,7 +702,7 @@ function ProductDetailsDialog({
                 onClick={() => setQuantity((current) => Math.max(1, current - 1))}
                 disabled={quantity <= 1}
               >
-                âˆ’
+                −
               </button>
               <output aria-live="polite">{quantity}</output>
               <button
@@ -717,8 +717,8 @@ function ProductDetailsDialog({
           </div>
           <p className="storefront-stock-note" role="status">
             {maxQuantity === 0
-              ? 'Ya alcanzaste el lÃ­mite de compra de este producto.'
-              : 'Por el momento, podÃ©s agregar hasta 1 unidad de este producto.'}
+              ? 'Ya alcanzaste el límite de compra de este producto.'
+              : 'Por el momento, podés agregar hasta 1 unidad de este producto.'}
           </p>
           <button
             type="button"
@@ -729,7 +729,7 @@ function ProductDetailsDialog({
             Agregar al carrito
           </button>
           {maxQuantity > 0 && !canAddToCart && (
-            <p className="storefront-variant-hint">ElegÃ­ las opciones del producto para continuar.</p>
+            <p className="storefront-variant-hint">Elegí las opciones del producto para continuar.</p>
           )}
         </div>
       </section>
@@ -782,15 +782,15 @@ function CartDialog({
             onClick={onClose}
             disabled={isPlacingOrder}
           >
-            Ã—
+            ×
           </button>
         </header>
 
         {cart.length === 0 ? (
           <div className="storefront-cart-empty">
-            <span aria-hidden="true">â–£</span>
-            <h3>Tu carrito estÃ¡ vacÃ­o</h3>
-            <p>ExplorÃ¡ el catÃ¡logo y agregÃ¡ los productos que te interesan.</p>
+            <span aria-hidden="true">▣</span>
+            <h3>Tu carrito está vacío</h3>
+            <p>Explorá el catálogo y agregá los productos que te interesan.</p>
             <button type="button" className="storefront-primary-button" onClick={onClose}>
               Seguir mirando
             </button>
@@ -803,7 +803,7 @@ function CartDialog({
                 <div className="storefront-summary-line" key={item.key}>
                   <div className="storefront-summary-copy">
                     <div className="storefront-summary-product">
-                      <span>{item.quantity} Ã—</span>
+                      <span>{item.quantity} ×</span>
                       <strong>{item.product.name}</strong>
                     </div>
                     {(item.size || item.color) && (
@@ -838,7 +838,7 @@ function CartDialog({
               />
             </label>
             <label className="storefront-form-field">
-              TelÃ©fono
+              Teléfono
               <input
                 type="tel"
                 autoComplete="tel"
@@ -851,7 +851,7 @@ function CartDialog({
               />
             </label>
             <label className="storefront-form-field">
-              DirecciÃ³n o forma de entrega
+              Dirección o forma de entrega
               <textarea
                 rows="3"
                 autoComplete="street-address"
@@ -865,7 +865,7 @@ function CartDialog({
             </label>
 
             <p className="storefront-payment-note">
-              El pedido quedarÃ¡ pendiente. El vendedor coordinarÃ¡ el pago y la entrega.
+              El pedido quedará pendiente. El vendedor coordinará el pago y la entrega.
             </p>
             {checkoutError && (
               <p className="storefront-form-message error" role="alert">
@@ -901,7 +901,7 @@ function CartDialog({
                   {item.product.image_urls?.[0] ? (
                     <img src={item.product.image_urls[0]} alt="" />
                   ) : (
-                    <span className="storefront-cart-image-placeholder" aria-hidden="true">â—‡</span>
+                    <span className="storefront-cart-image-placeholder" aria-hidden="true">◇</span>
                   )}
                   <div className="storefront-cart-item-copy">
                     <strong>{item.product.name}</strong>
@@ -916,7 +916,7 @@ function CartDialog({
                       onClick={() => onQuantityChange(item.key, item.quantity - 1)}
                       disabled={item.quantity <= 1}
                     >
-                      âˆ’
+                      −
                     </button>
                     <span aria-live="polite">{item.quantity}</span>
                     <button
@@ -927,7 +927,7 @@ function CartDialog({
                         getCartProductQuantity(cart, item.product.id) >=
                         SAFE_MAX_UNITS_PER_PRODUCT
                       }
-                      title="LÃ­mite de 1 unidad por producto"
+                      title="Límite de 1 unidad por producto"
                     >
                       +
                     </button>
@@ -978,10 +978,10 @@ function OrderConfirmationDialog({ total, orderId, onClose }) {
         aria-modal="true"
         aria-labelledby="storefront-order-confirmation-title"
       >
-        <div className="storefront-confirmation-mark" aria-hidden="true">âœ“</div>
+        <div className="storefront-confirmation-mark" aria-hidden="true">✓</div>
         <span className="storefront-eyebrow">PEDIDO RECIBIDO</span>
-        <h2 id="storefront-order-confirmation-title">Â¡Gracias por tu compra!</h2>
-        <p>Tu pedido quedÃ³ pendiente. El vendedor se pondrÃ¡ en contacto para coordinar el pago y la entrega.</p>
+        <h2 id="storefront-order-confirmation-title">¡Gracias por tu compra!</h2>
+        <p>Tu pedido quedó pendiente. El vendedor se pondrá en contacto para coordinar el pago y la entrega.</p>
         <p className="storefront-order-reference">
           Referencia: <strong>{orderId.slice(0, 8).toUpperCase()}</strong>
         </p>
