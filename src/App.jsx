@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
 import { supabase } from './lib/supabase'
 import { parseStoreRoute } from './lib/storeRoutes'
@@ -9,18 +9,18 @@ function getAuthErrorMessage(error) {
   const message = error?.message ?? ''
 
   if (message.includes('Invalid login credentials')) {
-    return 'El correo o la contraseña no son correctos.'
+    return 'El correo o la contraseÃ±a no son correctos.'
   }
   if (message.includes('User already registered')) {
-    return 'Ya existe una cuenta con ese correo. Iniciá sesión.'
+    return 'Ya existe una cuenta con ese correo. IniciÃ¡ sesiÃ³n.'
   }
   if (message.includes('Email not confirmed')) {
-    return 'Confirmá tu correo desde el enlace que te enviamos antes de iniciar sesión.'
+    return 'ConfirmÃ¡ tu correo desde el enlace que te enviamos antes de iniciar sesiÃ³n.'
   }
 
   return message
-    ? `No pudimos completar la operación: ${message}`
-    : 'No pudimos completar la operación. Intentá nuevamente.'
+    ? `No pudimos completar la operaciÃ³n: ${message}`
+    : 'No pudimos completar la operaciÃ³n. IntentÃ¡ nuevamente.'
 }
 
 function App() {
@@ -37,7 +37,11 @@ function App() {
   const [message, setMessage] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
-  const storeRoute = parseStoreRoute(window.location.pathname)
+  const basePath = import.meta.env.BASE_URL
+  const appPathname = window.location.pathname.startsWith(basePath)
+    ? `/${window.location.pathname.slice(basePath.length)}`
+    : window.location.pathname
+  const storeRoute = parseStoreRoute(appPathname)
 
   useEffect(() => {
     let isMounted = true
@@ -111,35 +115,35 @@ function App() {
 
     const email = form.email.trim()
     if (authMode === 'register' && !form.fullName.trim()) {
-      setMessage({ type: 'error', text: 'Ingresá tu nombre y apellido.' })
+      setMessage({ type: 'error', text: 'IngresÃ¡ tu nombre y apellido.' })
       return
     }
     if (authMode === 'register' && !form.storeName.trim()) {
-      setMessage({ type: 'error', text: 'Ingresá el nombre de tu tienda.' })
+      setMessage({ type: 'error', text: 'IngresÃ¡ el nombre de tu tienda.' })
       return
     }
     if (!email) {
-      setMessage({ type: 'error', text: 'Ingresá tu correo electrónico.' })
+      setMessage({ type: 'error', text: 'IngresÃ¡ tu correo electrÃ³nico.' })
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setMessage({ type: 'error', text: 'Ingresá un correo electrónico válido.' })
+      setMessage({ type: 'error', text: 'IngresÃ¡ un correo electrÃ³nico vÃ¡lido.' })
       return
     }
     if (!form.password) {
-      setMessage({ type: 'error', text: 'Ingresá tu contraseña.' })
+      setMessage({ type: 'error', text: 'IngresÃ¡ tu contraseÃ±a.' })
       return
     }
     if (authMode === 'register' && form.password.length < 8) {
-      setMessage({ type: 'error', text: 'La contraseña debe tener al menos 8 caracteres.' })
+      setMessage({ type: 'error', text: 'La contraseÃ±a debe tener al menos 8 caracteres.' })
       return
     }
     if (authMode === 'register' && !form.confirmPassword) {
-      setMessage({ type: 'error', text: 'Confirmá tu contraseña.' })
+      setMessage({ type: 'error', text: 'ConfirmÃ¡ tu contraseÃ±a.' })
       return
     }
     if (authMode === 'register' && form.password !== form.confirmPassword) {
-      setMessage({ type: 'error', text: 'Las contraseñas no coinciden.' })
+      setMessage({ type: 'error', text: 'Las contraseÃ±as no coinciden.' })
       return
     }
 
@@ -169,11 +173,11 @@ function App() {
           }))
           setMessage({
             type: 'success',
-            text: '¡Tu cuenta está creada! Revisá tu correo y confirmá la dirección para poder iniciar sesión.',
+            text: 'Â¡Tu cuenta estÃ¡ creada! RevisÃ¡ tu correo y confirmÃ¡ la direcciÃ³n para poder iniciar sesiÃ³n.',
           })
         } else {
           setAuthMode(null)
-          setMessage({ type: 'success', text: '¡Tu tienda ya está en camino!' })
+          setMessage({ type: 'success', text: 'Â¡Tu tienda ya estÃ¡ en camino!' })
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -200,7 +204,7 @@ function App() {
     try {
       const { error } = await supabase.auth.signOut()
       if (error) throw error
-      setMessage({ type: 'success', text: 'Cerraste sesión correctamente.' })
+      setMessage({ type: 'success', text: 'Cerraste sesiÃ³n correctamente.' })
     } catch (error) {
       setMessage({ type: 'error', text: getAuthErrorMessage(error) })
     } finally {
@@ -247,7 +251,7 @@ function App() {
           tiendify.
         </a>
 
-        <nav aria-label="Navegación principal">
+        <nav aria-label="NavegaciÃ³n principal">
           <a href="#inicio">Inicio</a>
           <a href="#funciones">Funciones</a>
           <a href="#planes">Planes</a>
@@ -259,7 +263,7 @@ function App() {
             type="button"
             onClick={() => openAuth('login')}
           >
-            Iniciar sesión
+            Iniciar sesiÃ³n
           </button>
           <button
             className="register"
@@ -284,17 +288,17 @@ function App() {
         {isAdminRoute ? (
           <section className="admin-login-gate" aria-labelledby="admin-login-title">
             <span className="tag">ACCESO PRIVADO</span>
-            <h1 id="admin-login-title">Administración de tienda</h1>
+            <h1 id="admin-login-title">AdministraciÃ³n de tienda</h1>
             <p>
-              Iniciá sesión con la cuenta propietaria de esta tienda. Solo su
-              dueño podrá ver el panel.
+              IniciÃ¡ sesiÃ³n con la cuenta propietaria de esta tienda. Solo su
+              dueÃ±o podrÃ¡ ver el panel.
             </p>
             <button
               className="register"
               type="button"
               onClick={() => openAuth('login')}
             >
-              Iniciar sesión para continuar
+              Iniciar sesiÃ³n para continuar
             </button>
           </section>
         ) : (
@@ -309,8 +313,8 @@ function App() {
               </h1>
 
               <p>
-                Creá tu propia tienda online de manera sencilla. Mostrá tus
-                productos, personalizá tu espacio y compartí tu tienda con el mundo.
+                CreÃ¡ tu propia tienda online de manera sencilla. MostrÃ¡ tus
+                productos, personalizÃ¡ tu espacio y compartÃ­ tu tienda con el mundo.
               </p>
 
               <button
@@ -318,34 +322,34 @@ function App() {
                 type="button"
                 onClick={() => openAuth('register')}
               >
-                Crear mi tienda gratis →
+                Crear mi tienda gratis â†’
               </button>
 
               <div className="hero-info">
-                Sin conocimientos técnicos · Fácil de usar
+                Sin conocimientos tÃ©cnicos Â· FÃ¡cil de usar
               </div>
             </section>
 
             <section className="features" id="funciones">
-              <h2>Todo lo que necesitás para vender online</h2>
+              <h2>Todo lo que necesitÃ¡s para vender online</h2>
 
               <div className="feature-grid">
                 <article>
-                  <span aria-hidden="true">🛍️</span>
+                  <span aria-hidden="true">ðŸ›ï¸</span>
                   <h3>Tu propia tienda</h3>
                   <p>Un espacio exclusivo para mostrar tus productos.</p>
                 </article>
 
                 <article>
-                  <span aria-hidden="true">📸</span>
-                  <h3>Publicá tus productos</h3>
-                  <p>Subí fotos, precios, talles y toda la información.</p>
+                  <span aria-hidden="true">ðŸ“¸</span>
+                  <h3>PublicÃ¡ tus productos</h3>
+                  <p>SubÃ­ fotos, precios, talles y toda la informaciÃ³n.</p>
                 </article>
 
                 <article>
-                  <span aria-hidden="true">🔗</span>
-                  <h3>Compartí tu enlace</h3>
-                  <p>Compartí tu tienda en Instagram y WhatsApp.</p>
+                  <span aria-hidden="true">ðŸ”—</span>
+                  <h3>CompartÃ­ tu enlace</h3>
+                  <p>CompartÃ­ tu tienda en Instagram y WhatsApp.</p>
                 </article>
               </div>
             </section>
@@ -354,7 +358,7 @@ function App() {
       </main>
 
       <footer>
-        <p>tiendify. © 2026 · Tu negocio empieza acá.</p>
+        <p>tiendify. Â© 2026 Â· Tu negocio empieza acÃ¡.</p>
       </footer>
 
       {authMode && (
@@ -377,22 +381,22 @@ function App() {
               onClick={closeAuth}
               disabled={isSubmitting}
             >
-              ×
+              Ã—
             </button>
 
             <span className="auth-mark">tiendify.</span>
             <span className="auth-kicker">
-              {authMode === 'register' ? 'UN GRAN COMIENZO' : 'QUÉ BUENO VERTE'}
+              {authMode === 'register' ? 'UN GRAN COMIENZO' : 'QUÃ‰ BUENO VERTE'}
             </span>
             <h2 id="auth-title">
               {authMode === 'register'
-                ? 'Creá tu tienda online'
-                : 'Iniciá sesión'}
+                ? 'CreÃ¡ tu tienda online'
+                : 'IniciÃ¡ sesiÃ³n'}
             </h2>
             <p className="auth-description">
               {authMode === 'register'
-                ? 'Completá tus datos y empezá a darle forma a tu negocio.'
-                : 'Ingresá a tu espacio y seguí haciendo crecer tu negocio.'}
+                ? 'CompletÃ¡ tus datos y empezÃ¡ a darle forma a tu negocio.'
+                : 'IngresÃ¡ a tu espacio y seguÃ­ haciendo crecer tu negocio.'}
             </p>
 
             <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -404,7 +408,7 @@ function App() {
                       name="fullName"
                       type="text"
                       autoComplete="name"
-                      placeholder="Ej. Sofía García"
+                      placeholder="Ej. SofÃ­a GarcÃ­a"
                       value={form.fullName}
                       onChange={updateForm}
                       required
@@ -428,7 +432,7 @@ function App() {
               )}
 
               <label>
-                Correo electrónico
+                Correo electrÃ³nico
                 <input
                   name="email"
                   type="email"
@@ -441,14 +445,14 @@ function App() {
               </label>
 
               <label>
-                Contraseña
+                ContraseÃ±a
                 <input
                   name="password"
                   type="password"
                   autoComplete={
                     authMode === 'register' ? 'new-password' : 'current-password'
                   }
-                  placeholder="Mínimo 8 caracteres"
+                  placeholder="MÃ­nimo 8 caracteres"
                   value={form.password}
                   onChange={updateForm}
                   minLength={authMode === 'register' ? 8 : undefined}
@@ -458,12 +462,12 @@ function App() {
 
               {authMode === 'register' && (
                 <label>
-                  Confirmá tu contraseña
+                  ConfirmÃ¡ tu contraseÃ±a
                   <input
                     name="confirmPassword"
                     type="password"
                     autoComplete="new-password"
-                    placeholder="Volvé a escribir tu contraseña"
+                    placeholder="VolvÃ© a escribir tu contraseÃ±a"
                     value={form.confirmPassword}
                     onChange={updateForm}
                     minLength={8}
@@ -487,14 +491,14 @@ function App() {
                   ? 'Un momento...'
                   : authMode === 'register'
                     ? 'Crear mi cuenta'
-                    : 'Iniciar sesión'}
+                    : 'Iniciar sesiÃ³n'}
               </button>
             </form>
 
             <p className="auth-switch">
               {authMode === 'register'
-                ? '¿Ya tenés una cuenta?'
-                : '¿Todavía no tenés una tienda?'}{' '}
+                ? 'Â¿Ya tenÃ©s una cuenta?'
+                : 'Â¿TodavÃ­a no tenÃ©s una tienda?'}{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -509,7 +513,7 @@ function App() {
                   })
                 }}
               >
-                {authMode === 'register' ? 'Iniciá sesión' : 'Crear mi tienda'}
+                {authMode === 'register' ? 'IniciÃ¡ sesiÃ³n' : 'Crear mi tienda'}
               </button>
             </p>
           </section>
@@ -520,3 +524,4 @@ function App() {
 }
 
 export default App
+

@@ -1,4 +1,4 @@
-function decodeSlug(value) {
+﻿function decodeSlug(value) {
   try {
     return decodeURIComponent(value)
   } catch {
@@ -32,9 +32,10 @@ export function parseStoreRoute(pathname) {
 }
 
 export function getStoreAdministrationPath(slug) {
-  return `/tienda/${encodeURIComponent(slug)}-administracion`
+  return `${import.meta.env.BASE_URL}tienda/${encodeURIComponent(slug)}-administracion`
 }
 
 export function matchesRequiredStoreSlug(requiredSlug, store) {
   return requiredSlug === null || store?.slug === requiredSlug
 }
+

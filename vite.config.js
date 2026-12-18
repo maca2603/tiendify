@@ -1,8 +1,8 @@
-import react from '@vitejs/plugin-react'
+﻿import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
+  base: '/tiendify/',
   plugins: [react()],
   envDir: './src',
 })

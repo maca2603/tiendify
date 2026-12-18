@@ -1,14 +1,12 @@
-const configuredOrigin = import.meta.env.VITE_PUBLIC_SITE_ORIGIN?.trim() ?? ''
-const localHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]'])
-const invalidOriginMessage =
-  'El dominio público configurado no es válido. Usá un dominio HTTPS real, sin rutas ni credenciales.'
+﻿const configuredOrigin = import.meta.env.VITE_PUBLIC_SITE_ORIGIN?.trim() ?? ''
+
+const invalidOriginMessage = 'El dominio configurado no es válido.'
 
 export function resolveStorePublicUrl(slug) {
-  if (!configuredOrigin) {
-    return { url: null, error: null }
-  }
+  if (!configuredOrigin) return { url: null, error: null }
 
   let origin
+
   try {
     origin = new URL(configuredOrigin)
   } catch {
@@ -21,15 +19,17 @@ export function resolveStorePublicUrl(slug) {
     origin.password ||
     origin.pathname !== '/' ||
     origin.search ||
-    origin.hash ||
-    localHosts.has(origin.hostname.toLowerCase()) ||
-    origin.hostname.toLowerCase().endsWith('.localhost')
+    origin.hash
   ) {
     return { url: null, error: invalidOriginMessage }
   }
 
-  return {
-    url: new URL(`/tienda/${encodeURIComponent(slug)}`, origin.origin).toString(),
-    error: null,
-  }
+  const basePath = import.meta.env.BASE_URL || '/'
+  const url = new URL(
+    `${basePath}tienda/${encodeURIComponent(slug)}`,
+    origin.origin,
+  )
+
+  return { url: url.toString(), error: null }
 }
+
