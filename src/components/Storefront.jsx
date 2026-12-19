@@ -514,6 +514,12 @@ function Storefront({ slug }) {
           tiendify<span>.</span>
         </a>
         <span>Una tienda online independiente</span>
+        <span>
+          ¿Querés tener tu propia tienda online?{' '}
+          <a className="storefront-home-link" href={import.meta.env.BASE_URL}>
+            Creá la tuya en Tiendify
+          </a>
+        </span>
       </footer>
 
       {selectedProduct && (

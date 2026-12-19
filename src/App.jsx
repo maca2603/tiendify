@@ -178,6 +178,7 @@ function App() {
         } else {
           setAuthMode(null)
           setMessage({ type: 'success', text: '¡Tu tienda ya está en camino!' })
+          window.location.assign(`${basePath}administracion`)
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -189,6 +190,7 @@ function App() {
 
         setAuthMode(null)
         setMessage(null)
+        window.location.assign(`${basePath}administracion`)
       }
     } catch (error) {
       setMessage({ type: 'error', text: getAuthErrorMessage(error) })
@@ -226,23 +228,20 @@ function App() {
   }
 
   const user = session?.user
+  const isAdminRoute = storeRoute?.type === 'administration'
 
-  if (user) {
+  if (user && isAdminRoute) {
     return (
       <SellerDashboard
         key={user.id}
         user={user}
-        requiredAdminSlug={
-          storeRoute?.type === 'administration' ? storeRoute.slug : null
-        }
+        requiredAdminSlug={storeRoute.slug}
         onSignOut={handleSignOut}
         isSigningOut={isSigningOut}
         message={message}
       />
     )
   }
-
-  const isAdminRoute = storeRoute?.type === 'administration'
 
   return (
     <div className="app">
@@ -258,20 +257,28 @@ function App() {
         </nav>
 
         <div className="nav-buttons">
-          <button
-            className="login"
-            type="button"
-            onClick={() => openAuth('login')}
-          >
-            Iniciar sesión
-          </button>
-          <button
-            className="register"
-            type="button"
-            onClick={() => openAuth('register')}
-          >
-            Crear mi tienda
-          </button>
+          {user ? (
+            <a className="register" href={`${basePath}administracion`}>
+              Mi administración
+            </a>
+          ) : (
+            <>
+              <button
+                className="login"
+                type="button"
+                onClick={() => openAuth('login')}
+              >
+                Iniciar sesión
+              </button>
+              <button
+                className="register"
+                type="button"
+                onClick={() => openAuth('register')}
+              >
+                Crear mi tienda
+              </button>
+            </>
+          )}
         </div>
       </header>
 
@@ -317,13 +324,19 @@ function App() {
                 productos, personalizá tu espacio y compartí tu tienda con el mundo.
               </p>
 
-              <button
-                className="register hero-button"
-                type="button"
-                onClick={() => openAuth('register')}
-              >
-                Crear mi tienda gratis →
-              </button>
+              {user ? (
+                <a className="register hero-button" href={`${basePath}administracion`}>
+                  Ir a mi administración →
+                </a>
+              ) : (
+                <button
+                  className="register hero-button"
+                  type="button"
+                  onClick={() => openAuth('register')}
+                >
+                  Crear mi tienda gratis →
+                </button>
+              )}
 
               <div className="hero-info">
                 Sin conocimientos técnicos · Fácil de usar
