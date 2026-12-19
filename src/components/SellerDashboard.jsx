@@ -1250,7 +1250,7 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
           )}
         </div>
       )}
-      {store && subscription?.plan === 'free' && (
+      {store && subscription && (subscription.plan === 'free' || subscription.status === 'trialing') && (
         <div className="content-card">
           <div className="card-heading">
             <div>
