@@ -257,28 +257,20 @@ function App() {
         </nav>
 
         <div className="nav-buttons">
-          {user ? (
-            <a className="register" href={`${basePath}administracion`}>
-              Mi administración
-            </a>
-          ) : (
-            <>
-              <button
-                className="login"
-                type="button"
-                onClick={() => openAuth('login')}
-              >
-                Iniciar sesión
-              </button>
-              <button
-                className="register"
-                type="button"
-                onClick={() => openAuth('register')}
-              >
-                Crear mi tienda
-              </button>
-            </>
-          )}
+          <button
+            className="login"
+            type="button"
+            onClick={() => openAuth('login')}
+          >
+            Iniciar sesión
+          </button>
+          <button
+            className="register"
+            type="button"
+            onClick={() => openAuth('register')}
+          >
+            Crear mi tienda
+          </button>
         </div>
       </header>
 
@@ -324,19 +316,13 @@ function App() {
                 productos, personalizá tu espacio y compartí tu tienda con el mundo.
               </p>
 
-              {user ? (
-                <a className="register hero-button" href={`${basePath}administracion`}>
-                  Ir a mi administración →
-                </a>
-              ) : (
-                <button
-                  className="register hero-button"
-                  type="button"
-                  onClick={() => openAuth('register')}
-                >
-                  Crear mi tienda gratis →
-                </button>
-              )}
+              <button
+                className="register hero-button"
+                type="button"
+                onClick={() => openAuth('register')}
+              >
+                Crear mi tienda gratis →
+              </button>
 
               <div className="hero-info">
                 Sin conocimientos técnicos · Fácil de usar
