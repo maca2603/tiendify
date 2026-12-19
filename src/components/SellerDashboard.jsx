@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import '../Dashboard.css'
 import { createCompatibleUuid } from '../lib/createCompatibleUuid'
 import { prepareImageForUpload } from '../lib/prepareImageForUpload'
@@ -1206,7 +1206,7 @@ function ProductsSection({ store, products, onAdd, onEdit, onDelete }) {
             onClick={onAdd}
             disabled={!store}
           >
-            <span aria-hidden="true">ï¼‹</span> Agregar producto
+            <span aria-hidden="true">+</span> Agregar producto
           </button>
         }
       />
@@ -1799,7 +1799,7 @@ function ProductDialog({
           <label className="field-label">
             Fotos
             <span className="file-picker">
-              <span aria-hidden="true">ï¼‹</span>
+              <span aria-hidden="true">+</span>
               {imagesUploading ? 'Subiendo fotos...' : 'Seleccionar imágenes'}
               <input
                 type="file"
