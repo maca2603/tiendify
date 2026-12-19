@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import '../Dashboard.css'
 import { createCompatibleUuid } from '../lib/createCompatibleUuid'
 import { prepareImageForUpload } from '../lib/prepareImageForUpload'
@@ -13,12 +13,12 @@ import { createWhatsAppLink } from '../lib/whatsapp'
 
 const STORAGE_BUCKET = 'tiendify-media'
 const NAV_ITEMS = [
-  { id: 'home', label: 'Inicio', icon: '⌂' },
-  { id: 'store', label: 'Mi tienda', icon: '▣' },
-  { id: 'products', label: 'Productos', icon: '◇' },
-  { id: 'orders', label: 'Pedidos', icon: '▤' },
-  { id: 'stats', label: 'Estadísticas', icon: '▥' },
-  { id: 'settings', label: 'Configuración', icon: '⚙' },
+  { id: 'home', label: 'Inicio', icon: 'âŒ‚' },
+  { id: 'store', label: 'Mi tienda', icon: 'â–£' },
+  { id: 'products', label: 'Productos', icon: 'â—‡' },
+  { id: 'orders', label: 'Pedidos', icon: 'â–¤' },
+  { id: 'stats', label: 'EstadÃ­sticas', icon: 'â–¥' },
+  { id: 'settings', label: 'ConfiguraciÃ³n', icon: 'âš™' },
 ]
 
 const EMPTY_PRODUCT = {
@@ -261,7 +261,7 @@ function SellerDashboard({
   async function uploadImage(file, folder) {
     const image = await prepareImageForUpload(file)
     const extension = getImageExtension(image)
-    if (!extension) throw new Error('Elegí una imagen JPG, PNG, WEBP o GIF.')
+    if (!extension) throw new Error('ElegÃ­ una imagen JPG, PNG, WEBP o GIF.')
 
     const path = `${user.id}/${folder}/${createCompatibleUuid()}.${extension}`
     const { error } = await supabase.storage
@@ -280,7 +280,7 @@ function SellerDashboard({
   async function handleStoreSubmit(event) {
     event.preventDefault()
     if (!storeForm.name.trim()) {
-      setFeedback({ type: 'error', text: 'Ingresá el nombre de tu tienda.' })
+      setFeedback({ type: 'error', text: 'IngresÃ¡ el nombre de tu tienda.' })
       return
     }
 
@@ -319,7 +319,7 @@ function SellerDashboard({
         }
 
         if (!createdStore && !savedStore) {
-          throw new Error('No pudimos generar un enlace único para tu tienda. Intentá nuevamente.')
+          throw new Error('No pudimos generar un enlace Ãºnico para tu tienda. IntentÃ¡ nuevamente.')
         }
 
         savedStore = savedStore ?? await fetchSellerStore()
@@ -334,8 +334,8 @@ function SellerDashboard({
         setFeedback({
           type: 'success',
           text: createdStore
-            ? 'Tu tienda quedó guardada.'
-            : 'Ya tenés una tienda asociada a esta cuenta; cargamos sus datos.',
+            ? 'Tu tienda quedÃ³ guardada.'
+            : 'Ya tenÃ©s una tienda asociada a esta cuenta; cargamos sus datos.',
         })
       } else {
         const updates = {
@@ -359,8 +359,8 @@ function SellerDashboard({
           type: 'success',
           text: visibilityChanged
             ? updates.is_published
-              ? 'Tu tienda quedó publicada.'
-              : 'Tu tienda quedó oculta.'
+              ? 'Tu tienda quedÃ³ publicada.'
+              : 'Tu tienda quedÃ³ oculta.'
             : 'Los datos de tu tienda se actualizaron.',
         })
       }
@@ -382,7 +382,7 @@ function SellerDashboard({
     try {
       const logoUrl = await uploadImage(file, store?.id ?? 'store')
       setStoreForm((current) => ({ ...current, logo_url: logoUrl }))
-      setFeedback({ type: 'success', text: 'La imagen está lista. Guardá la tienda para aplicar el cambio.' })
+      setFeedback({ type: 'success', text: 'La imagen estÃ¡ lista. GuardÃ¡ la tienda para aplicar el cambio.' })
     } catch (error) {
       showError(error, 'No pudimos subir la imagen.')
     } finally {
@@ -394,7 +394,7 @@ function SellerDashboard({
     if (!product && !subscription?.can_add_products) {
       setFeedback({
         type: 'error',
-        text: 'Alcanzaste el límite de 20 productos del plan Gratis. Eliminá algún producto o pasate a Premium para agregar más.',
+        text: 'Alcanzaste el lÃ­mite de 20 productos del plan Gratis. EliminÃ¡ algÃºn producto o pasate a Premium para agregar mÃ¡s.',
       })
       return
     }
@@ -438,7 +438,7 @@ function SellerDashboard({
       }))
       setProductDialogFeedback({ type: 'success', text: 'Las fotos se agregaron al producto.' })
     } catch (error) {
-      const detail = error?.message || 'Revisá el tipo y el tamaño de las imágenes.'
+      const detail = error?.message || 'RevisÃ¡ el tipo y el tamaÃ±o de las imÃ¡genes.'
       setProductDialogFeedback({
         type: 'error',
         text: `No pudimos subir todas las fotos. ${detail}`,
@@ -455,17 +455,17 @@ function SellerDashboard({
     const price = Number(productForm.price)
     const stock = Number(productForm.stock)
     if (!productForm.name.trim()) {
-      setProductDialogFeedback({ type: 'error', text: 'Ingresá el nombre del producto.' })
+      setProductDialogFeedback({ type: 'error', text: 'IngresÃ¡ el nombre del producto.' })
       return
     }
     if (!productForm.price.trim() || !Number.isFinite(price) || price < 0) {
-      setProductDialogFeedback({ type: 'error', text: 'Ingresá un precio válido.' })
+      setProductDialogFeedback({ type: 'error', text: 'IngresÃ¡ un precio vÃ¡lido.' })
       return
     }
     if (!productForm.stock.trim() || !Number.isInteger(stock) || stock < 0) {
       setProductDialogFeedback({
         type: 'error',
-        text: 'Ingresá una cantidad de stock entera igual o mayor que cero.',
+        text: 'IngresÃ¡ una cantidad de stock entera igual o mayor que cero.',
       })
       return
     }
@@ -498,7 +498,7 @@ function SellerDashboard({
       const { data, error } = await query.select('id').maybeSingle()
 
       if (error) throw error
-      if (!data) throw new Error('No se confirmó el guardado del producto.')
+      if (!data) throw new Error('No se confirmÃ³ el guardado del producto.')
       const savedProducts = await fetchSellerProducts()
       const updatedSubscription = await fetchSellerSubscription()
 
@@ -507,7 +507,7 @@ function SellerDashboard({
       setProductDialog(null)
       setFeedback({
         type: 'success',
-        text: productDialog === 'edit' ? 'El producto se actualizó.' : 'El producto se agregó.',
+        text: productDialog === 'edit' ? 'El producto se actualizÃ³.' : 'El producto se agregÃ³.',
       })
     } catch (error) {
       const detail = error?.message || ''
@@ -516,7 +516,7 @@ function SellerDashboard({
       setProductDialogFeedback({
         type: 'error',
         text: missingCategory
-          ? 'La base necesita la migración de categorías. Ejecutá supabase/product-categories.sql en Supabase.'
+          ? 'La base necesita la migraciÃ³n de categorÃ­as. EjecutÃ¡ supabase/product-categories.sql en Supabase.'
           : detail
           ? `No pudimos guardar el producto. ${detail}`
           : 'No pudimos guardar el producto.',
@@ -545,12 +545,12 @@ function SellerDashboard({
         .maybeSingle()
 
       if (error) throw error
-      if (!data) throw new Error('El producto ya no existe o no tenés permiso para eliminarlo.')
+      if (!data) throw new Error('El producto ya no existe o no tenÃ©s permiso para eliminarlo.')
 
       setProducts((current) => current.filter((item) => item.id !== productToDelete.id))
       setSubscription(await fetchSellerSubscription())
       setProductToDelete(null)
-      setFeedback({ type: 'success', text: 'El producto se eliminó.' })
+      setFeedback({ type: 'success', text: 'El producto se eliminÃ³.' })
     } catch (error) {
       setProductToDelete(null)
       showError(error, 'No pudimos eliminar el producto.')
@@ -582,7 +582,7 @@ function SellerDashboard({
     try {
       await navigator.share({
         title: store.name,
-        text: `Visitá ${store.name}`,
+        text: `VisitÃ¡ ${store.name}`,
         url: publicStoreUrl,
       })
     } catch (error) {
@@ -612,8 +612,8 @@ function SellerDashboard({
       setFeedback({
         type: 'success',
         text: status === 'cancelled'
-          ? 'El pedido se canceló y el stock se restituyó cuando el producto sigue existiendo.'
-          : `El pedido quedó ${getOrderStatusLabel(status).toLowerCase()}.`,
+          ? 'El pedido se cancelÃ³ y el stock se restituyÃ³ cuando el producto sigue existiendo.'
+          : `El pedido quedÃ³ ${getOrderStatusLabel(status).toLowerCase()}.`,
       })
     } catch (error) {
       showError(error, 'No pudimos actualizar el estado del pedido.')
@@ -627,10 +627,10 @@ function SellerDashboard({
       <main className="admin-access-denied" role="status">
         <span className="seller-brand">tiendify<span>.</span></span>
         <span className="section-eyebrow">ACCESO RESTRINGIDO</span>
-        <h1>Esta administración no está disponible para tu cuenta</h1>
+        <h1>Esta administraciÃ³n no estÃ¡ disponible para tu cuenta</h1>
         <p>
-          La sesión actual no corresponde al propietario de esta tienda.
-          No se mostró información del panel.
+          La sesiÃ³n actual no corresponde al propietario de esta tienda.
+          No se mostrÃ³ informaciÃ³n del panel.
         </p>
         <a className="primary-button" href={import.meta.env.BASE_URL}>Ir a mi panel</a>
       </main>
@@ -643,7 +643,7 @@ function SellerDashboard({
         <button
           type="button"
           className="seller-sidebar-scrim"
-          aria-label="Cerrar menú"
+          aria-label="Cerrar menÃº"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
@@ -661,11 +661,11 @@ function SellerDashboard({
             <strong>{store?.name || user.user_metadata?.store_name || 'Tu tienda'}</strong>
             <span>Panel de vendedor</span>
           </div>
-          <span className="workspace-chevron" aria-hidden="true">⌄</span>
+          <span className="workspace-chevron" aria-hidden="true">âŒ„</span>
         </div>
 
-        <span className="sidebar-label">MENÚ PRINCIPAL</span>
-        <nav className="seller-nav" aria-label="Menú del vendedor">
+        <span className="sidebar-label">MENÃš PRINCIPAL</span>
+        <nav className="seller-nav" aria-label="MenÃº del vendedor">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
@@ -687,11 +687,11 @@ function SellerDashboard({
 
         <div className="sidebar-bottom">
           <div className="sidebar-tip">
-            <span className="tip-icon" aria-hidden="true">✦</span>
+            <span className="tip-icon" aria-hidden="true">âœ¦</span>
             <strong>Tu tienda, a tu manera</strong>
-            <p>Completá tu perfil y empezá a cargar tus productos.</p>
+            <p>CompletÃ¡ tu perfil y empezÃ¡ a cargar tus productos.</p>
             <button type="button" onClick={() => selectSection('store')}>
-              Configurar tienda <span aria-hidden="true">→</span>
+              Configurar tienda <span aria-hidden="true">â†’</span>
             </button>
           </div>
           <button
@@ -700,8 +700,8 @@ function SellerDashboard({
             onClick={onSignOut}
             disabled={isSigningOut}
           >
-            <span aria-hidden="true">↪</span>
-            {isSigningOut ? 'Cerrando sesión...' : 'Cerrar sesión'}
+            <span aria-hidden="true">â†ª</span>
+            {isSigningOut ? 'Cerrando sesiÃ³n...' : 'Cerrar sesiÃ³n'}
           </button>
         </div>
       </aside>
@@ -711,10 +711,10 @@ function SellerDashboard({
           <button
             type="button"
             className="mobile-menu-button"
-            aria-label="Abrir menú"
+            aria-label="Abrir menÃº"
             onClick={() => setMobileMenuOpen(true)}
           >
-            ☰
+            â˜°
           </button>
           <div className="breadcrumb">
             <span>Panel</span>
@@ -896,7 +896,7 @@ function HomeSection({
     <>
       <PageHeading
         eyebrow="RESUMEN DE TU NEGOCIO"
-        title={`¡Hola, ${firstName}!`}
+        title={`Â¡Hola, ${firstName}!`}
         description="Este es el resumen de actividad de tu tienda."
       />
 
@@ -912,21 +912,21 @@ function HomeSection({
           <div>
             <span>Tu tienda</span>
             <h2>{store.name}</h2>
-            <p>{store.description || 'Agregá una descripción para contar qué vendés.'}</p>
+            <p>{store.description || 'AgregÃ¡ una descripciÃ³n para contar quÃ© vendÃ©s.'}</p>
           </div>
           <button type="button" className="subtle-button" onClick={() => onNavigate('store')}>
-            Editar tienda <span aria-hidden="true">→</span>
+            Editar tienda <span aria-hidden="true">â†’</span>
           </button>
         </div>
       ) : (
         <div className="onboarding-card">
-          <div className="onboarding-art" aria-hidden="true">✦</div>
+          <div className="onboarding-art" aria-hidden="true">âœ¦</div>
           <div>
             <span className="section-eyebrow">PRIMER PASO</span>
-            <h2>Prepará tu tienda para empezar</h2>
+            <h2>PreparÃ¡ tu tienda para empezar</h2>
             <p>
-              Guardá el nombre y la información de tu tienda. Después vas a poder
-              administrar tus productos desde acá.
+              GuardÃ¡ el nombre y la informaciÃ³n de tu tienda. DespuÃ©s vas a poder
+              administrar tus productos desde acÃ¡.
             </p>
           </div>
           <button
@@ -934,7 +934,7 @@ function HomeSection({
             className="primary-button"
             onClick={() => onNavigate('store')}
           >
-            Configurar mi tienda <span aria-hidden="true">→</span>
+            Configurar mi tienda <span aria-hidden="true">â†’</span>
           </button>
         </div>
       )}
@@ -942,30 +942,30 @@ function HomeSection({
       <div className="metrics-grid">
         <MetricCard
           label="Productos"
-          value={store ? products.length : '—'}
-          note={store ? 'En tu catálogo' : 'Configurá tu tienda primero'}
-          icon="◇"
+          value={store ? products.length : 'â€”'}
+          note={store ? 'En tu catÃ¡logo' : 'ConfigurÃ¡ tu tienda primero'}
+          icon="â—‡"
         />
         <MetricCard
           label="Disponibles"
-          value={store ? availableProducts : '—'}
+          value={store ? availableProducts : 'â€”'}
           note="Con stock y activos"
-          icon="✓"
+          icon="âœ“"
           tone="green"
         />
         <MetricCard
           label="Pedidos recibidos"
-          value={!store ? '—' : ordersLoading ? '…' : ordersError ? '—' : ordersCount ?? '—'}
+          value={!store ? 'â€”' : ordersLoading ? 'â€¦' : ordersError ? 'â€”' : ordersCount ?? 'â€”'}
           note={
             !store
-              ? 'Configurá tu tienda primero'
+              ? 'ConfigurÃ¡ tu tienda primero'
               : ordersError
                 ? 'No se pudieron cargar los pedidos'
               : ordersCount === null
-                ? 'Ejecutá el SQL de pedidos para activarlos'
+                ? 'EjecutÃ¡ el SQL de pedidos para activarlos'
                 : 'Pedidos de tu tienda'
           }
-          icon="▤"
+          icon="â–¤"
           tone="purple"
         />
       </div>
@@ -974,19 +974,19 @@ function HomeSection({
         <div className="card-heading">
           <div>
             <h2>Productos recientes</h2>
-            <p>Los últimos productos de tu catálogo.</p>
+            <p>Los Ãºltimos productos de tu catÃ¡logo.</p>
           </div>
           {store && (
             <button type="button" className="text-button" onClick={() => onNavigate('products')}>
-              Ver todos <span aria-hidden="true">→</span>
+              Ver todos <span aria-hidden="true">â†’</span>
             </button>
           )}
         </div>
         {!store ? (
           <EmptyState
-            icon="◇"
-            title="Tu catálogo aparecerá acá"
-            description="Primero configurá los datos de tu tienda."
+            icon="â—‡"
+            title="Tu catÃ¡logo aparecerÃ¡ acÃ¡"
+            description="Primero configurÃ¡ los datos de tu tienda."
             actionLabel="Configurar tienda"
             onAction={() => onNavigate('store')}
           />
@@ -994,9 +994,9 @@ function HomeSection({
           <ProductTable products={products.slice(0, 4)} compact />
         ) : (
           <EmptyState
-            icon="◇"
-            title="Todavía no hay productos"
-            description="Agregá tu primer producto para comenzar a armar el catálogo."
+            icon="â—‡"
+            title="TodavÃ­a no hay productos"
+            description="AgregÃ¡ tu primer producto para comenzar a armar el catÃ¡logo."
             actionLabel="Agregar producto"
             onAction={onAddProduct}
           />
@@ -1037,18 +1037,18 @@ function StoreSection({
       <PageHeading
         eyebrow="IDENTIDAD DE TU NEGOCIO"
         title="Mi tienda"
-        description="Administrá la información que identifica a tu negocio."
+        description="AdministrÃ¡ la informaciÃ³n que identifica a tu negocio."
       />
       {!store && (
         <div className="inline-notice">
-          El nombre está precompletado con el dato de tu registro. Revisalo antes
+          El nombre estÃ¡ precompletado con el dato de tu registro. Revisalo antes
           de crear la tienda.
         </div>
       )}
       <form className="content-card store-form" onSubmit={onSubmit} noValidate>
         <div className="card-heading">
           <div>
-            <h2>Información de la tienda</h2>
+            <h2>InformaciÃ³n de la tienda</h2>
             <p>Estos datos forman parte del perfil de tu negocio.</p>
           </div>
         </div>
@@ -1071,7 +1071,7 @@ function StoreSection({
                 disabled={imageUploading}
               />
             </label>
-            <span>JPG, PNG o WEBP · Máx. 5 MB</span>
+            <span>JPG, PNG o WEBP Â· MÃ¡x. 5 MB</span>
           </div>
 
           <div className="store-fields">
@@ -1087,7 +1087,7 @@ function StoreSection({
               />
             </label>
             <label className="field-label">
-              Descripción
+              DescripciÃ³n
               <textarea
                 rows="4"
                 value={form.description}
@@ -1095,7 +1095,7 @@ function StoreSection({
                   setForm({ ...form, description: event.target.value })
                 }
                 maxLength={500}
-                placeholder="Contá brevemente qué ofrecés en tu tienda."
+                placeholder="ContÃ¡ brevemente quÃ© ofrecÃ©s en tu tienda."
               />
               <span className="field-hint">{form.description.length}/500 caracteres</span>
             </label>
@@ -1114,39 +1114,39 @@ function StoreSection({
             />
             <span className="toggle-track"><span /></span>
             <span>
-              <strong>{form.is_published ? 'Tienda pública' : 'Tienda privada'}</strong>
+              <strong>{form.is_published ? 'Tienda pÃºblica' : 'Tienda privada'}</strong>
               <small>
                 {form.is_published
-                  ? 'Al guardar, cualquier visitante podrá ver la tienda y sus productos disponibles.'
-                  : 'Al guardar, la tienda dejará de aparecer en la vidriera pública.'}
+                  ? 'Al guardar, cualquier visitante podrÃ¡ ver la tienda y sus productos disponibles.'
+                  : 'Al guardar, la tienda dejarÃ¡ de aparecer en la vidriera pÃºblica.'}
               </small>
             </span>
           </label>
         ) : (
           <p className="store-publication-note">
-            La tienda se crea como privada. Después podrás publicarla desde aquí.
+            La tienda se crea como privada. DespuÃ©s podrÃ¡s publicarla desde aquÃ­.
           </p>
         )}
 
         {store && (
           <div className="public-link-box">
-            <div className="public-link-icon" aria-hidden="true">↗</div>
+            <div className="public-link-icon" aria-hidden="true">â†—</div>
             <div className="public-link-copy">
-              <strong>Enlace público de tu tienda</strong>
+              <strong>Enlace pÃºblico de tu tienda</strong>
               {publicStoreUrl ? (
                 <span>{publicStoreUrl}</span>
               ) : (
                 <span className="public-link-pending">
-                  Dominio pendiente · slug: {store.slug}
+                  Dominio pendiente Â· slug: {store.slug}
                 </span>
               )}
               <small>
                 {publicUrlError ||
                   (store.is_published
                     ? publicStoreUrl
-                      ? 'El escaparate público está visible.'
-                      : 'La tienda está publicada; el dominio comercial se configurará antes de compartirla.'
-                    : 'La tienda está oculta. Cambiá su visibilidad y guardá para publicarla.')}
+                      ? 'El escaparate pÃºblico estÃ¡ visible.'
+                      : 'La tienda estÃ¡ publicada; el dominio comercial se configurarÃ¡ antes de compartirla.'
+                    : 'La tienda estÃ¡ oculta. CambiÃ¡ su visibilidad y guardÃ¡ para publicarla.')}
               </small>
             </div>
             <div className="public-link-actions">
@@ -1160,7 +1160,7 @@ function StoreSection({
                   ? 'Dominio pendiente'
                   : store.is_published
                     ? copyFeedback || 'Copiar enlace'
-                    : 'Publicá para compartir'}
+                    : 'PublicÃ¡ para compartir'}
               </button>
               <button
                 type="button"
@@ -1190,14 +1190,14 @@ function StoreSection({
 
         {store && (
           <div className="public-link-box administration-link-box">
-            <div className="public-link-icon" aria-hidden="true">⌂</div>
+            <div className="public-link-icon" aria-hidden="true">âŒ‚</div>
             <div className="public-link-copy">
-              <strong>Acceso privado a la administración</strong>
+              <strong>Acceso privado a la administraciÃ³n</strong>
               <span>{adminStorePath}</span>
-              <small>Requiere iniciar sesión con la cuenta propietaria.</small>
+              <small>Requiere iniciar sesiÃ³n con la cuenta propietaria.</small>
             </div>
             <a className="subtle-button" href={adminStorePath}>
-              Abrir administración
+              Abrir administraciÃ³n
             </a>
           </div>
         )}
@@ -1216,9 +1216,9 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
   return (
     <>
       <PageHeading
-        eyebrow="TU CATÁLOGO"
+        eyebrow="TU CATÃLOGO"
         title="Productos"
-        description="Organizá los productos que ofrecés en tu tienda."
+        description="OrganizÃ¡ los productos que ofrecÃ©s en tu tienda."
         action={
           <button
             type="button"
@@ -1239,14 +1239,14 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
                 ? 'Plan Premium'
                 : 'Plan Gratis'}
           </strong>
-          {' · '}
+          {' Â· '}
           {subscription.status === 'trialing'
-            ? 'Tu prueba gratuita de Premium está activa.'
+            ? 'Tu prueba gratuita de Premium estÃ¡ activa.'
             : subscription.plan === 'premium'
               ? 'Productos ilimitados.'
-              : `Tenés ${products.length} de 20 productos.`}
+              : `TenÃ©s ${products.length} de 20 productos.`}
           {subscription.plan === 'free' && products.length >= 20 && (
-            <> Ya alcanzaste el límite. Podés editar o eliminar productos, pero no agregar nuevos.</>
+            <> Ya alcanzaste el lÃ­mite. PodÃ©s editar o eliminar productos, pero no agregar nuevos.</>
           )}
         </div>
       )}
@@ -1255,7 +1255,7 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
           <div className="card-heading">
             <div>
               <h2>Pasate a Premium</h2>
-              <p>Por $7.000 al mes tenés productos ilimitados y podés seguir haciendo crecer tu tienda.</p>
+              <p>Por $7.000 al mes tenÃ©s productos ilimitados y podÃ©s seguir haciendo crecer tu tienda.</p>
             </div>
             <span className="status-pill">Premium</span>
           </div>
@@ -1263,7 +1263,7 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
             type="button"
             className="primary-button"
             onClick={async () => {
-              const { data, error } = await supabase.functions.invoke('crear-suscripcion')
+              const { data, error } = await supabase.functions.invoke('hyper-processor')
               if (error || !data?.init_point) {
                 alert(error?.message || data?.error || 'No se pudo generar el enlace de pago.')
                 return
@@ -1277,16 +1277,16 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
       )}
       {!store ? (
         <EmptyState
-          icon="◇"
-          title="Configurá tu tienda primero"
-          description="Para organizar productos, antes necesitás guardar la información de tu tienda."
+          icon="â—‡"
+          title="ConfigurÃ¡ tu tienda primero"
+          description="Para organizar productos, antes necesitÃ¡s guardar la informaciÃ³n de tu tienda."
         />
       ) : products.length ? (
         <section className="content-card products-card">
           <div className="card-heading">
             <div>
               <h2>Todos los productos</h2>
-              <p>{products.length} productos en tu catálogo</p>
+              <p>{products.length} productos en tu catÃ¡logo</p>
             </div>
           </div>
           <ProductTable products={products} onEdit={onEdit} onDelete={onDelete} />
@@ -1294,9 +1294,9 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
       ) : (
         <section className="content-card">
           <EmptyState
-            icon="◇"
-            title="Tu catálogo está vacío"
-            description="Agregá productos para empezar a organizar tu oferta."
+            icon="â—‡"
+            title="Tu catÃ¡logo estÃ¡ vacÃ­o"
+            description="AgregÃ¡ productos para empezar a organizar tu oferta."
             actionLabel="Agregar producto"
             onAction={onAdd}
           />
@@ -1334,14 +1334,14 @@ function ProductTable({ products, compact = false, onEdit, onDelete }) {
                     {product.image_urls?.[0] ? (
                       <img src={product.image_urls[0]} alt="" />
                     ) : (
-                      <div className="product-thumbnail-placeholder" aria-hidden="true">◇</div>
+                      <div className="product-thumbnail-placeholder" aria-hidden="true">â—‡</div>
                     )}
                     <div>
                       <strong>{product.name}</strong>
                       {product.category && (
                         <span className="product-category-label">{product.category}</span>
                       )}
-                      <span>{product.description || 'Sin descripción'}</span>
+                      <span>{product.description || 'Sin descripciÃ³n'}</span>
                     </div>
                   </div>
                 </td>
@@ -1378,46 +1378,46 @@ function StatsSection({ store, products, availableProducts }) {
     <>
       <PageHeading
         eyebrow="RENDIMIENTO"
-        title="Estadísticas"
-        description="Un resumen basado en los datos actuales de tu catálogo."
+        title="EstadÃ­sticas"
+        description="Un resumen basado en los datos actuales de tu catÃ¡logo."
       />
       {!store ? (
         <section className="content-card">
           <EmptyState
-            icon="▥"
-            title="Configurá tu tienda para ver el catálogo"
-            description="Las métricas de productos aparecerán cuando guardes una tienda."
+            icon="â–¥"
+            title="ConfigurÃ¡ tu tienda para ver el catÃ¡logo"
+            description="Las mÃ©tricas de productos aparecerÃ¡n cuando guardes una tienda."
           />
         </section>
       ) : (
         <>
       <div className="metrics-grid">
-        <MetricCard label="Productos" value={products.length} note="En tu catálogo" icon="◇" />
+        <MetricCard label="Productos" value={products.length} note="En tu catÃ¡logo" icon="â—‡" />
         <MetricCard
           label="Disponibles"
           value={availableProducts}
           note="Con stock y activos"
-          icon="✓"
+          icon="âœ“"
           tone="green"
         />
         <MetricCard
           label="Sin stock o pausados"
           value={products.length - availableProducts}
-          note="Podés actualizar su disponibilidad"
+          note="PodÃ©s actualizar su disponibilidad"
           icon="!"
           tone="purple"
         />
       </div>
       <div className="content-card unavailable-feature">
-        <div className="feature-placeholder-icon" aria-hidden="true">▥</div>
+        <div className="feature-placeholder-icon" aria-hidden="true">â–¥</div>
         <div>
           <h2>Ventas y visitas</h2>
           <p>
-            Las métricas de ventas y visitas todavía no están conectadas. No
+            Las mÃ©tricas de ventas y visitas todavÃ­a no estÃ¡n conectadas. No
             mostramos cifras estimadas como datos reales.
           </p>
         </div>
-        <span className="coming-soon-pill">Próximamente</span>
+        <span className="coming-soon-pill">PrÃ³ximamente</span>
       </div>
         </>
       )}
@@ -1442,24 +1442,24 @@ function OrdersSection({
       <PageHeading
         eyebrow="ACTIVIDAD DE TU TIENDA"
         title="Pedidos"
-        description="Revisá los datos de tus clientes y coordiná cada compra."
+        description="RevisÃ¡ los datos de tus clientes y coordinÃ¡ cada compra."
       />
       {!store ? (
         <section className="content-card">
           <EmptyState
-            icon="▤"
-            title="Configurá tu tienda para recibir pedidos"
-            description="Cuando crees tu tienda y la publiques, los clientes podrán enviar pedidos."
+            icon="â–¤"
+            title="ConfigurÃ¡ tu tienda para recibir pedidos"
+            description="Cuando crees tu tienda y la publiques, los clientes podrÃ¡n enviar pedidos."
           />
         </section>
       ) : schemaMissing ? (
         <section className="schema-setup-card">
-          <div className="schema-setup-icon" aria-hidden="true">▤</div>
-          <span className="section-eyebrow">CONFIGURACIÓN NECESARIA</span>
-          <h2>Activá el sistema de pedidos</h2>
+          <div className="schema-setup-icon" aria-hidden="true">â–¤</div>
+          <span className="section-eyebrow">CONFIGURACIÃ“N NECESARIA</span>
+          <h2>ActivÃ¡ el sistema de pedidos</h2>
           <p>
-            La base de datos de pedidos todavía no está instalada. El administrador
-            debe ejecutar <code>supabase/orders.sql</code> después de
+            La base de datos de pedidos todavÃ­a no estÃ¡ instalada. El administrador
+            debe ejecutar <code>supabase/orders.sql</code> despuÃ©s de
             <code> supabase/schema.sql</code> en el SQL Editor de Supabase.
           </p>
         </section>
@@ -1467,7 +1467,7 @@ function OrdersSection({
         <section className="schema-setup-card">
           <div className="schema-setup-icon error" aria-hidden="true">!</div>
           <span className="section-eyebrow">NO SE PUDIERON CARGAR LOS PEDIDOS</span>
-          <h2>Intentá nuevamente</h2>
+          <h2>IntentÃ¡ nuevamente</h2>
           <p>{error}</p>
           <button type="button" className="primary-button" onClick={onRefresh}>
             Reintentar
@@ -1481,9 +1481,9 @@ function OrdersSection({
       ) : orders.length === 0 ? (
         <section className="content-card">
           <EmptyState
-            icon="▤"
-            title="Todavía no recibiste pedidos"
-            description="Cuando un cliente confirme su compra, aparecerá acá."
+            icon="â–¤"
+            title="TodavÃ­a no recibiste pedidos"
+            description="Cuando un cliente confirme su compra, aparecerÃ¡ acÃ¡."
           />
         </section>
       ) : (
@@ -1531,11 +1531,11 @@ function OrderCard({ order, storeName, updating, onSetStatus, onCancel }) {
           <strong>{order.customer_name}</strong>
         </div>
         <div>
-          <span>Teléfono</span>
+          <span>TelÃ©fono</span>
           <strong>{order.customer_phone}</strong>
         </div>
         <div className="order-delivery-details">
-          <span>Dirección o forma de entrega</span>
+          <span>DirecciÃ³n o forma de entrega</span>
           <strong>{order.delivery_details}</strong>
         </div>
       </div>
@@ -1548,10 +1548,10 @@ function OrderCard({ order, storeName, updating, onSetStatus, onCancel }) {
               <div>
                 <strong>{item.product_name}</strong>
                 {(item.size || item.color) && (
-                  <span>{[item.size, item.color].filter(Boolean).join(' · ')}</span>
+                  <span>{[item.size, item.color].filter(Boolean).join(' Â· ')}</span>
                 )}
               </div>
-              <span>{item.quantity} × {formatPrice(item.unit_price)}</span>
+              <span>{item.quantity} Ã— {formatPrice(item.unit_price)}</span>
               <strong>{formatPrice(item.line_total)}</strong>
             </li>
           ))}
@@ -1571,10 +1571,10 @@ function OrderCard({ order, storeName, updating, onSetStatus, onCancel }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span aria-hidden="true">☏</span> Contactar por WhatsApp
+              <span aria-hidden="true">â˜</span> Contactar por WhatsApp
             </a>
           ) : (
-            <span className="whatsapp-unavailable">Teléfono no válido para WhatsApp</span>
+            <span className="whatsapp-unavailable">TelÃ©fono no vÃ¡lido para WhatsApp</span>
           )}
           {order.status === 'pending' && (
             <button
@@ -1617,14 +1617,14 @@ function SettingsSection({ user, onSignOut, isSigningOut }) {
     <>
       <PageHeading
         eyebrow="TU CUENTA"
-        title="Configuración"
-        description="Información de acceso y seguridad de tu cuenta."
+        title="ConfiguraciÃ³n"
+        description="InformaciÃ³n de acceso y seguridad de tu cuenta."
       />
       <section className="content-card settings-card">
         <div className="card-heading">
           <div>
             <h2>Cuenta</h2>
-            <p>Datos asociados a tu sesión de Tiendify.</p>
+            <p>Datos asociados a tu sesiÃ³n de Tiendify.</p>
           </div>
           <div className="account-status">Cuenta autenticada</div>
         </div>
@@ -1633,7 +1633,7 @@ function SettingsSection({ user, onSignOut, isSigningOut }) {
           <strong>{user.user_metadata?.full_name || 'No especificado'}</strong>
         </div>
         <div className="settings-row">
-          <span>Correo electrónico</span>
+          <span>Correo electrÃ³nico</span>
           <strong>{user.email}</strong>
         </div>
         <div className="settings-row">
@@ -1642,7 +1642,7 @@ function SettingsSection({ user, onSignOut, isSigningOut }) {
         </div>
         <div className="settings-security-note">
           El acceso a tiendas y productos se valida en Supabase con el usuario
-          autenticado y las políticas RLS; la interfaz no asigna permisos.
+          autenticado y las polÃ­ticas RLS; la interfaz no asigna permisos.
         </div>
         <div className="settings-actions">
           <button
@@ -1651,7 +1651,7 @@ function SettingsSection({ user, onSignOut, isSigningOut }) {
             onClick={onSignOut}
             disabled={isSigningOut}
           >
-            {isSigningOut ? 'Cerrando sesión...' : 'Cerrar sesión'}
+            {isSigningOut ? 'Cerrando sesiÃ³n...' : 'Cerrar sesiÃ³n'}
           </button>
         </div>
       </section>
@@ -1677,20 +1677,20 @@ function EmptyState({ icon, title, description, actionLabel, onAction }) {
 function SchemaSetupNotice() {
   return (
     <section className="schema-setup-card">
-      <div className="schema-setup-icon" aria-hidden="true">⌘</div>
-      <span className="section-eyebrow">CONFIGURACIÓN NECESARIA</span>
-      <h1>Prepará la base de datos de tu tienda</h1>
+      <div className="schema-setup-icon" aria-hidden="true">âŒ˜</div>
+      <span className="section-eyebrow">CONFIGURACIÃ“N NECESARIA</span>
+      <h1>PreparÃ¡ la base de datos de tu tienda</h1>
       <p>
         No encontramos el esquema o las funciones privadas del panel. Para
-        habilitarlo, ejecutá la versión actual del SQL preparado en Supabase.
+        habilitarlo, ejecutÃ¡ la versiÃ³n actual del SQL preparado en Supabase.
       </p>
       <ol>
-        <li>Abrí <strong>SQL Editor</strong> en el panel de Supabase.</li>
-        <li>Copiá y ejecutá el contenido de <code>supabase/schema.sql</code>.</li>
-        <li>Volvé a cargar esta página.</li>
+        <li>AbrÃ­ <strong>SQL Editor</strong> en el panel de Supabase.</li>
+        <li>CopiÃ¡ y ejecutÃ¡ el contenido de <code>supabase/schema.sql</code>.</li>
+        <li>VolvÃ© a cargar esta pÃ¡gina.</li>
       </ol>
       <p className="schema-security-note">
-        El script crea tablas y políticas RLS; no borra tablas ni registros existentes.
+        El script crea tablas y polÃ­ticas RLS; no borra tablas ni registros existentes.
       </p>
     </section>
   )
@@ -1701,7 +1701,7 @@ function DashboardLoadError({ message, onRetry }) {
     <section className="schema-setup-card">
       <div className="schema-setup-icon error" aria-hidden="true">!</div>
       <span className="section-eyebrow">NO SE PUDIERON CARGAR LOS DATOS</span>
-      <h1>Tu panel no está disponible por ahora</h1>
+      <h1>Tu panel no estÃ¡ disponible por ahora</h1>
       <p>{message}</p>
       <button type="button" className="primary-button" onClick={onRetry}>
         Reintentar
@@ -1752,7 +1752,7 @@ function ProductDialog({
       >
         <div className="dialog-heading">
           <div>
-            <span className="section-eyebrow">CATÁLOGO</span>
+            <span className="section-eyebrow">CATÃLOGO</span>
             <h2 id="product-dialog-title">
               {mode === 'edit' ? 'Editar producto' : 'Agregar producto'}
             </h2>
@@ -1764,7 +1764,7 @@ function ProductDialog({
             onClick={onClose}
             disabled={saving || imagesUploading}
           >
-            ×
+            Ã—
           </button>
         </div>
 
@@ -1788,11 +1788,11 @@ function ProductDialog({
               onChange={(event) => setForm({ ...form, name: event.target.value })}
               required
               maxLength={120}
-              placeholder="Ej. Remera de algodón"
+              placeholder="Ej. Remera de algodÃ³n"
             />
           </label>
           <label className="field-label">
-            Descripción
+            DescripciÃ³n
             <textarea
               rows="3"
               value={form.description}
@@ -1804,12 +1804,12 @@ function ProductDialog({
             />
           </label>
           <label className="field-label">
-            Categoría
+            CategorÃ­a
             <select
               value={form.category ?? ''}
               onChange={(event) => setForm({ ...form, category: event.target.value })}
             >
-              <option value="">Sin categoría</option>
+              <option value="">Sin categorÃ­a</option>
               {categories.map((category) => (
                 <option key={category} value={category}>{category}</option>
               ))}
@@ -1865,7 +1865,7 @@ function ProductDialog({
             Fotos
             <span className="file-picker">
               <span aria-hidden="true">+</span>
-              {imagesUploading ? 'Subiendo fotos...' : 'Seleccionar imágenes'}
+              {imagesUploading ? 'Subiendo fotos...' : 'Seleccionar imÃ¡genes'}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
@@ -1874,7 +1874,7 @@ function ProductDialog({
                 disabled={imagesUploading}
               />
             </span>
-            <span className="field-hint">JPG, PNG, WEBP o GIF · Hasta 5 MB cada una</span>
+            <span className="field-hint">JPG, PNG, WEBP o GIF Â· Hasta 5 MB cada una</span>
           </label>
           {form.image_urls.length > 0 && (
             <div className="product-image-preview-list">
@@ -1891,7 +1891,7 @@ function ProductDialog({
                       })
                     }
                   >
-                    ×
+                    Ã—
                   </button>
                 </div>
               ))}
@@ -1908,7 +1908,7 @@ function ProductDialog({
             <span className="toggle-track"><span /></span>
             <span>
               <strong>Producto disponible</strong>
-              <small>Desactivá esta opción para pausar su disponibilidad.</small>
+              <small>DesactivÃ¡ esta opciÃ³n para pausar su disponibilidad.</small>
             </span>
           </label>
           <div className="dialog-actions">
@@ -1958,7 +1958,7 @@ function DeleteProductDialog({ product, deleting, onCancel, onConfirm }) {
         <span className="confirm-dialog-icon" aria-hidden="true">!</span>
         <h2 id="delete-product-title">Eliminar producto</h2>
         <p id="delete-product-description">
-          ¿Querés eliminar <strong>{product.name}</strong>? Esta acción no se puede deshacer.
+          Â¿QuerÃ©s eliminar <strong>{product.name}</strong>? Esta acciÃ³n no se puede deshacer.
         </p>
         <div className="dialog-actions confirm-dialog-actions">
           <button
@@ -2012,7 +2012,7 @@ function CancelOrderDialog({ order, cancelling, onCancel, onConfirm }) {
         <span className="confirm-dialog-icon" aria-hidden="true">!</span>
         <h2 id="cancel-order-title">Cancelar pedido</h2>
         <p id="cancel-order-description">
-          ¿Querés cancelar el pedido de <strong>{order.customer_name}</strong>?
+          Â¿QuerÃ©s cancelar el pedido de <strong>{order.customer_name}</strong>?
           El stock de los productos existentes se va a restituir.
         </p>
         <div className="dialog-actions confirm-dialog-actions">
@@ -2030,7 +2030,7 @@ function CancelOrderDialog({ order, cancelling, onCancel, onConfirm }) {
             onClick={onConfirm}
             disabled={cancelling}
           >
-            {cancelling ? 'Cancelando...' : 'Confirmar cancelación'}
+            {cancelling ? 'Cancelando...' : 'Confirmar cancelaciÃ³n'}
           </button>
         </div>
       </section>
@@ -2039,4 +2039,5 @@ function CancelOrderDialog({ order, cancelling, onCancel, onConfirm }) {
 }
 
 export default SellerDashboard
+
 
