@@ -982,7 +982,7 @@ function HomeSection({
             </button>
           )}
         </div>
-        {!store ? (
+      {!store ? (
           <EmptyState
             icon="◇"
             title="Tu catálogo aparecerá acá"
@@ -1272,6 +1272,38 @@ function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelet
             }}
           >
             Suscribirme a Premium
+          </button>
+        </div>
+      )}
+      {store && subscription?.plan === 'premium' && subscription?.status === 'active' && (
+        <div className="content-card">
+          <div className="card-heading">
+            <div>
+              <h2>Tu suscripción Premium</h2>
+              <p>Podés cancelar cuando quieras. Tu tienda volverá al plan Gratis.</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={async () => {
+              const confirmed = window.confirm(
+                '¿Seguro que querés cancelar Premium? Tu tienda volverá al plan Gratis.'
+              )
+              if (!confirmed) return
+
+              const { data, error } = await supabase.functions.invoke('cancelar-suscripcion')
+
+              if (error || !data?.success) {
+                alert(error?.message || data?.error || 'No se pudo cancelar la suscripción.')
+                return
+              }
+
+              alert('Tu suscripción fue cancelada. Tu tienda volvió al plan Gratis.')
+              window.location.reload()
+            }}
+          >
+            Cancelar suscripción
           </button>
         </div>
       )}
