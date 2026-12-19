@@ -101,6 +101,12 @@ async function fetchSellerProducts() {
   return data ?? []
 }
 
+async function fetchSellerSubscription() {
+  const { data, error } = await supabase.rpc('seller_get_my_subscription')
+  if (error) throw error
+  return data?.[0] ?? null
+}
+
 async function fetchSellerOrders() {
   const { data, error } = await supabase.rpc('seller_get_my_orders')
   if (error) throw error
@@ -121,6 +127,7 @@ function SellerDashboard({
   const [adminAccessDenied, setAdminAccessDenied] = useState(false)
   const [store, setStore] = useState(null)
   const [products, setProducts] = useState([])
+  const [subscription, setSubscription] = useState(null)
   const [orders, setOrders] = useState([])
   const [ordersLoading, setOrdersLoading] = useState(false)
   const [ordersSchemaMissing, setOrdersSchemaMissing] = useState(false)
@@ -175,10 +182,12 @@ function SellerDashboard({
         })
 
         const productData = await fetchSellerProducts()
+        const subscriptionData = await fetchSellerSubscription()
 
         if (!isMounted) return
 
         setProducts(productData)
+        setSubscription(subscriptionData)
       }
 
       setLoading(false)
@@ -382,6 +391,13 @@ function SellerDashboard({
   }
 
   function openProductDialog(product = null) {
+    if (!product && !subscription?.can_add_products) {
+      setFeedback({
+        type: 'error',
+        text: 'Alcanzaste el límite de 20 productos del plan Gratis. Eliminá algún producto o pasate a Premium para agregar más.',
+      })
+      return
+    }
     setProductDialog(product ? 'edit' : 'create')
     setProductForm(
       product
@@ -484,8 +500,10 @@ function SellerDashboard({
       if (error) throw error
       if (!data) throw new Error('No se confirmó el guardado del producto.')
       const savedProducts = await fetchSellerProducts()
+      const updatedSubscription = await fetchSellerSubscription()
 
       setProducts(savedProducts)
+      setSubscription(updatedSubscription)
       setProductDialog(null)
       setFeedback({
         type: 'success',
@@ -530,6 +548,7 @@ function SellerDashboard({
       if (!data) throw new Error('El producto ya no existe o no tenés permiso para eliminarlo.')
 
       setProducts((current) => current.filter((item) => item.id !== productToDelete.id))
+      setSubscription(await fetchSellerSubscription())
       setProductToDelete(null)
       setFeedback({ type: 'success', text: 'El producto se eliminó.' })
     } catch (error) {
@@ -778,6 +797,7 @@ function SellerDashboard({
                 <ProductsSection
                   store={store}
                   products={products}
+                  subscription={subscription}
                   onAdd={() => openProductDialog()}
                   onEdit={openProductDialog}
                   onDelete={handleDeleteProduct}
@@ -1192,7 +1212,7 @@ function StoreSection({
   )
 }
 
-function ProductsSection({ store, products, onAdd, onEdit, onDelete }) {
+function ProductsSection({ store, products, subscription, onAdd, onEdit, onDelete }) {
   return (
     <>
       <PageHeading
@@ -1204,12 +1224,57 @@ function ProductsSection({ store, products, onAdd, onEdit, onDelete }) {
             type="button"
             className="primary-button"
             onClick={onAdd}
-            disabled={!store}
+            disabled={!store || !subscription?.can_add_products}
           >
             <span aria-hidden="true">+</span> Agregar producto
           </button>
         }
       />
+      {store && subscription && (
+        <div className="inline-notice">
+          <strong>
+            {subscription.status === 'trialing'
+              ? 'Prueba gratuita de Premium'
+              : subscription.plan === 'premium'
+                ? 'Plan Premium'
+                : 'Plan Gratis'}
+          </strong>
+          {' · '}
+          {subscription.status === 'trialing'
+            ? 'Tu prueba gratuita de Premium está activa.'
+            : subscription.plan === 'premium'
+              ? 'Productos ilimitados.'
+              : `Tenés ${products.length} de 20 productos.`}
+          {subscription.plan === 'free' && products.length >= 20 && (
+            <> Ya alcanzaste el límite. Podés editar o eliminar productos, pero no agregar nuevos.</>
+          )}
+        </div>
+      )}
+      {store && subscription?.plan === 'free' && (
+        <div className="content-card">
+          <div className="card-heading">
+            <div>
+              <h2>Pasate a Premium</h2>
+              <p>Por $7.000 al mes tenés productos ilimitados y podés seguir haciendo crecer tu tienda.</p>
+            </div>
+            <span className="status-pill">Premium</span>
+          </div>
+          <button
+            type="button"
+            className="primary-button"
+            onClick={async () => {
+              const { data, error } = await supabase.functions.invoke('crear-suscripcion')
+              if (error || !data?.init_point) {
+                alert(error?.message || data?.error || 'No se pudo generar el enlace de pago.')
+                return
+              }
+              window.location.assign(data.init_point)
+            }}
+          >
+            Suscribirme a Premium
+          </button>
+        </div>
+      )}
       {!store ? (
         <EmptyState
           icon="◇"
